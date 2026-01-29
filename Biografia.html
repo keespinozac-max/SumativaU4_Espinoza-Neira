@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biografía - Julio Jaramillo</title>
+    <style>
+        /* --- ESTILOS COMPARTIDOS (Misma identidad visual) --- */
+        :root {
+            --vino: #4a0404;
+            --dorado: #c5a059;
+            --crema: #fdf5e6;
+            --negro-transparente: rgba(10, 5, 5, 0.95);
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 0;
+            color: var(--crema);
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4tmns7fUljO9SLPj158yQ2poORp4pR6blbw&s');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--negro-transparente);
+            box-shadow: 0 0 30px #000;
+            border-left: 1px solid var(--dorado);
+            border-right: 1px solid var(--dorado);
+        }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            padding: 30px;
+            border-bottom: 2px solid var(--dorado);
+        }
+       
+        h1 {
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin: 0;
+            font-size: 2.5em;
+        }
+       
+        .intro-text {
+            font-style: italic;
+            color: #ddd;
+            margin-top: 10px;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background-color: var(--vino);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--dorado);
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            padding: 8px 20px;
+            border: 1px solid var(--dorado);
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--dorado);
+            color: var(--vino);
+        }
+
+        /* --- BANNER BIOGRAFÍA (Link Actualizado) --- */
+        .bio-banner {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            object-position: center 20%; /* Ajustado para que no se vea cortado */
+            filter: sepia(0.3);
+            border-bottom: 4px solid var(--vino);
+        }
+
+        /* --- LÍNEA DE TIEMPO (TIMELINE) --- */
+        .timeline {
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--dorado);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item::after {
+            content: 'JJ';
+            position: absolute;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            background: var(--vino);
+            border: 2px solid var(--dorado);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            z-index: 2;
+        }
+
+        .timeline-content, .timeline-img {
+            width: 45%;
+        }
+
+        .timeline-img img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid #333;
+            box-shadow: 5px 5px 15px #000;
+            transition: transform 0.3s;
+        }
+
+        .timeline-img img:hover {
+            transform: scale(1.03);
+            border-color: var(--dorado);
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--vino);
+        }
+
+        .timeline-content h3 {
+            color: var(--dorado);
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .left { flex-direction: row; }
+        .right { flex-direction: row-reverse; }
+       
+        .right .timeline-content {
+            text-align: right;
+            border-left: none;
+            border-right: 3px solid var(--vino);
+        }
+
+        .action-btn {
+            background-color: transparent;
+            color: var(--dorado);
+            border: 1px solid var(--dorado);
+            padding: 8px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .action-btn:hover {
+            background-color: var(--dorado);
+            color: #000;
+        }
+
+        .final-gallery {
+            padding: 30px;
+            background-color: #1a0a0a;
+            text-align: center;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(60%);
+            transition: filter 0.3s;
+        }
+        .gallery-grid img:hover {
+            filter: grayscale(0%);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .timeline-item { flex-direction: column; align-items: flex-start; margin-left: 40px; }
+            .timeline-item::after { left: 20px; }
+            .timeline-content, .timeline-img { width: 100%; margin-bottom: 15px; }
+            .right { flex-direction: column; } 
+            .right .timeline-content { text-align: left; border-right: none; border-left: 3px solid var(--vino); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Mi Historia</h1>
+        <p class="intro-text">"El camino que me llevó al corazón del pueblo"</p>
+    </header>
+
+    <nav class="nav-bar">
+        <a href="julio_jaramillo.html" class="nav-btn">← Volver al Inicio</a>
+        <a href="logros.html" class="nav-btn">Ver Mis Logros →</a>
+    </nav>
+
+    <img src="https://imagenes.primicias.ec/files/og_thumbnail/uploads/2024/05/25/6651cfd6605a4.jpeg" alt="Julio Jaramillo Bio" class="bio-banner">
+
+    <div class="timeline">
+
+        <div class="timeline-item left">
+            <div class="timeline-img">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZkBDMYDqsNXweD2XwZHKyw70NZCxC5FcHLw&s" alt="Julio Joven">
+            </div>
+            <div class="timeline-content">
+                <h3>1935: Mis Raíces</h3>
+                <p>Nací el 1 de octubre en mi querida Guayaquil. Crecí en una familia humilde marcada por la falta de recursos y la pérdida temprana de mi padre.</p>
+                <button class="action-btn" onclick="alert('Mi madre trabajó muy duro para sacarnos adelante. Ella fue mi primera inspiración.')">Ver pensamiento</button>
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-img">
+                <img src="https://ec.viajandox.com/uploads/Julio%20Jaramillo_1.jpg" alt="Julio Guitarra">
+            </div>
+            <div class="timeline-content">
+                <h3>El Despertar Musical</h3>
+                <p>Sin estudios formales, mi escuela fue la calle y las radios. Cantaba en reuniones y bares, descubriendo que mi voz podía transmitir emociones profundas.</p>
+                <button class="action-btn" onclick="alert('Dato: Julio trabajó en zapaterías para ayudar a su familia antes de ser famoso.')">Mis oficios</button>
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-img">
+                <img src="https://i.scdn.co/image/ab67616d0000b273d0e78272032b63e3f1369bff" alt="Julio Éxito">
+            </div>
+            <div class="timeline-content">
+                <h3>1956: Nuestro Juramento</h3>
+                <p>Este tema cambió mi vida para siempre. Me dio el reconocimiento en América Latina y me permitió viajar a Colombia, Perú, México y Argentina.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-img">
+                <img src="https://imagenes.expreso.ec/files/image_1200_675/uploads/2022/12/20/63a2524a6cc6a.jpeg" alt="Julio Viajes">
+            </div>
+            <div class="timeline-content">
+                <h3>Una Voz Versátil</h3>
+                <p>Pasillos, boleros, valses, tangos y rancheras. He grabado más de cuatro mil canciones. Para mí, cantar es acompañar a las personas en sus momentos de amor y dolor.</p>
+                <button class="action-btn" onclick="alert('Julio era conocido por grabar canciones en una sola toma, sin necesidad de repetir.')">El secreto</button>
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-img">
+                <img src="https://i.scdn.co/image/ab67616d0000b273189ff14a666c95f0dd2daa4c" alt="Julio Pensativo">
+            </div>
+            <div class="timeline-content">
+                <h3>Luces y Sombras</h3>
+                <p>Mi vida personal tuvo momentos difíciles y problemas de salud, pero la música nunca me abandonó. El escenario siempre me dio la fuerza para seguir adelante.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-img">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music/dc/25/d5/mzi.fkvtuada.jpg/400x400bb.webp" alt="Julio Legado">
+            </div>
+            <div class="timeline-content">
+                <h3>Eternamente en el Pueblo</h3>
+                <p>Hoy me siento orgulloso de ser parte de la historia. Mi música refleja las penas y alegrías del pueblo, manteniendo viva la identidad ecuatoriana por siempre.</p>
+                <button class="action-btn" onclick="alert('Gracias por visitar mi biografía y mantener vivo el recuerdo.')">Mensaje final</button>
+            </div>
+        </div>
+
+    </div> 
+    
+    <div class="final-gallery">
+        <h3 style="color: var(--dorado); border-bottom: 1px solid #444; padding-bottom: 10px;">Galería de Recuerdos</h3>
+        <div class="gallery-grid">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAe8HbFCyxc7M5csACDx2M9v51Be1VlyX9Qg&s" alt="Foto 1">
+            <img src="https://i.scdn.co/image/ab67616d0000b2738c66dcf9b9c0a1140a38c86d" alt="Foto 2">
+            <img src="https://i.scdn.co/image/ab6761610000517421378e4fcf8c999c36c064c7" alt="Foto 3">
+            <img src="https://i.scdn.co/image/ab67616d00001e0246049560132c1426630e33bb" alt="Foto 4">
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #888; font-size: 0.8em;">
+        &copy; 2024 La Historia de Julio Jaramillo.
+    </footer>
+
+</div>
+
+</body>
+</html>
